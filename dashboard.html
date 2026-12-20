@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>
+<title>AI Video Assistant — S Thomas</title><meta property=og:title content='AI Video Assistant — S Thomas AI/ML Engineer'>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#070b1a;color:#eef2ff;overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.55;animation:float 9s ease-in-out infinite alternate;z-index:0}
+.b1{width:420px;height:420px;background:#6d28d9;left:-120px;top:-120px}.b2{width:380px;height:380px;background:#0891b2;right:-100px;bottom:-120px;animation-delay:2s}
+@keyframes float{to{transform:translate(60px,40px) scale(1.15)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+main{position:relative;z-index:1;max-width:1100px;margin:auto;padding:42px 20px 70px}
+.hero{animation:rise .8s ease both}.badge{display:inline-block;padding:7px 13px;border:1px solid #67e8f9;border-radius:999px;color:#a5f3fc;font-size:13px;letter-spacing:.12em}
+h1{font-size:clamp(38px,7vw,72px);line-height:.95;margin:18px 0;background:linear-gradient(90deg,#fff,#a5b4fc,#67e8f9);-webkit-background-clip:text;color:transparent}
+.sub{color:#cbd5e1;font-size:18px;max-width:760px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:28px 0}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:22px;backdrop-filter:blur(14px);animation:rise .8s ease both;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:#67e8f9}
+.big{font-size:38px;font-weight:800;color:#67e8f9}button{background:linear-gradient(90deg,#7c3aed,#06b6d4);color:white;border:0;padding:13px 20px;border-radius:14px;font-weight:700;cursor:pointer;transition:.25s}button:hover{transform:scale(1.04)}
+input,textarea,select{width:100%;padding:13px;border-radius:13px;border:1px solid #334155;background:#0f172a;color:#fff;margin:8px 0 14px}
+pre{white-space:pre-wrap;background:#020617;border:1px solid #1e293b;padding:18px;border-radius:16px;line-height:1.55;min-height:90px}
+.bar{height:10px;background:#1e293b;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a78bfa,#22d3ee);transition:width 1s ease}
+.tag{display:inline-block;background:#1e293b;padding:6px 10px;border-radius:99px;margin:4px;color:#bae6fd}
+footer{color:#94a3b8;margin-top:34px}
+</style></head><body><div class='blob b1'></div><div class='blob b2'></div><main>
+<section class=hero><span class=badge>NLP · SPEECH · SUMMARISATION</span><h1>AI Video Assistant</h1><p class=sub>Turn a video transcript into a summary, key points and grounded question answering with timestamps. Paste SRT, VTT or plain text.</p></section><div class=grid><div class=card><div class=big id=words>—</div><p>Transcript words</p></div><div class=card><div class=big id=mins>—</div><p>Reading minutes</p></div><div class=card><div class=big>Q&A</div><p>Timestamped answers</p></div></div>
+<div class=card><h2>Transcript</h2><textarea id=tx rows=9>Machine learning models learn patterns from data. Training data quality decides model quality. Evaluation uses precision, recall and F1 score on held out test data. Accuracy alone can mislead on imbalanced datasets. Computer vision uses convolutional neural networks for images. Transfer learning speeds up training with pretrained models. Large language models summarise text and answer questions. Retrieval augmented generation grounds answers in documents.</textarea>
+<input id=question value='How is a model evaluated?'><button onclick=run()>Summarise + Answer</button><pre id=out>Ready…</pre></div>
+<footer>Built by S Thomas · Final-year B.Tech CSE 2027 · Python · Machine Learning · Generative AI</footer></main>
+<script>async function run(){try{let r=await fetch('/api/analyse',{method:'POST',headers:{'Content-Type':'application/json'},
+body:JSON.stringify({transcript:tx.value,question:question.value})});if(r.ok){let d=await r.json();
+words.textContent=d.word_count;mins.textContent=d.reading_minutes;
+out.textContent='SUMMARY\n'+d.summary.join(' ')+'\n\nKEY POINTS: '+d.key_points.join(', ')+'\n\nANSWER ['+(d.qa.timestamp||'--')+'] '+d.qa.answer;return}}catch(e){}
+words.textContent=tx.value.split(/\s+/).length;out.textContent='Run python3 server.py for live summary and Q&A.'}</script></body></html>
